@@ -62,6 +62,15 @@
     .keyboard .key.target { background: #f8d98b; border-color: #d5a957; transform: translateY(-2px); }
     .progress { width: 100%; max-width: 560px; height: 12px; margin: 18px auto; background: #dce8d1; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #8bbd79, #f1ce70); transition: width .25s; }
+    .forest-banner { margin: -4px 0 20px; border: 3px solid #fff8e6; border-radius: 18px; overflow: hidden; position: relative; box-shadow: 0 5px 0 #d8e3c8; background: #e8f0d9; line-height: 0; }
+    .forest-banner img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .forest-banner .forest-scene-note { line-height: 1.5; padding: 8px 12px; font-size: .9rem; text-align: center; color: #55734d; background: #fff9e8; }
+    .row-lesson { background: #f8f4df; border: 2px solid #e4d6a8; border-radius: 16px; padding: 16px; margin: 14px 0; }
+    .finger-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .finger-item { background: #fffdf5; border: 1px solid #d7dfc5; border-radius: 12px; padding: 10px 4px; text-align: center; font-size: .9rem; }
+    .finger-item strong { display: block; font-size: 1.25rem; color: #55734d; }
+    .step-list { padding-left: 1.4rem; line-height: 1.8; }
+    .instruction-badge { display: inline-block; background: #f8d98b; border-radius: 10px; padding: 5px 10px; font-weight: 800; margin: 4px 0; }
     .hidden { display: none !important; }
     @media (max-width: 650px) {
       .page { padding: 8px; }
@@ -96,16 +105,16 @@
           <div class="hands">
             <div class="hand-box">
               <h3>🤚 左手</h3>
-              <div class="keys"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key home">F</span><span class="key home">G</span></div>
-              <p class="tip">左手小指 A、無名指 S、中指 D、食指 F 和 G</p>
+              <div class="keys"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key home">F</span><span class="key">G</span></div>
+              <p class="tip">小指 A、無名指 S、中指 D、食指 F 和 G</p>
             </div>
             <div class="hand-box">
               <h3>✋ 右手</h3>
-              <div class="keys"><span class="key home">H</span><span class="key home">J</span><span class="key">K</span><span class="key">L</span><span class="key">;</span></div>
-              <p class="tip">右手食指 H 和 J、中指 K、無名指 L、小指分號鍵</p>
+              <div class="keys"><span class="key">H</span><span class="key home">J</span><span class="key">K</span><span class="key">L</span><span class="key">;</span></div>
+              <p class="tip">食指 H 和 J、中指 K、無名指 L、小指分號鍵</p>
             </div>
           </div>
-          <p class="center tip">F 和 J 通常有小凸點，可以用食指摸摸看。G 由左手食指負責，H 由右手食指負責。</p>
+          <p class="center tip">F 和 J 通常有小凸點，可以用食指摸摸看。G 用左食指，H 用右食指。</p>
           <div class="center" style="margin-top:22px"><button class="primary" id="practiceButton">我準備好了！開始練習 →</button></div>
         </div>
         <div class="lesson-card hidden" id="practiceLesson">
@@ -122,10 +131,42 @@
         </div>
         <div class="lesson-card hidden center" id="completeLesson">
           <div style="font-size:4rem">🐱🎉</div>
-          <h2>太棒了！完成基準列練習！</h2>
-          <p>你練習了 A、S、D、F、G、H、J、K、L、; 共 10 個按鍵。小貓找到了一條通往森林的小路，獲得小魚乾 × 1。</p>
-          <button class="primary" id="againButton">再練習一次</button>
-          <button class="back-button" id="homeAgainButton" style="margin-left:8px">回到首頁</button>
+          <h2 id="completeTitle">太棒了！完成基準列練習！</h2>
+          <p id="completeMessage">你已經練習了 A、S、D、F、G、H、J、K、L、;，獲得小魚乾 × 1。</p>
+          <button class="primary" id="nextStageButton">前往第二站：森林小徑 →</button>
+          <button class="back-button" id="againButton" style="margin-left:8px">再練習一次</button>
+          <button class="back-button" id="homeAgainButton" style="margin:8px">回到首頁</button>
+        </div>
+        <div class="lesson-card hidden" id="stageTwoCard">
+          <div class="forest-banner"><img src="images/forest-path.png" alt="完整的童話森林小徑、溪流與木橋插畫"><div class="forest-scene-note">森林小徑｜看完整幅地圖，再跟著小貓開始練習</div></div>
+          <div class="cat-greeting">小貓：「先別急著測驗！我們會先學手指怎麼移動，再一步一步練習。」</div>
+          <h2 class="center">第二站：森林小徑</h2>
+          <p class="center">完全沒學過英打也沒關係。先看教學，再開始練習；可以慢慢來，不限時間。</p>
+          <div class="row-lesson">
+            <h3>🌿 上排教學：Q W E R T Y U I O P</h3>
+            <ol class="step-list"><li>先把手指放回 <strong>A S D F</strong> 和 <strong>J K L ;</strong> 基準位置。</li><li>要打上排時，手指往上移一排，按完就回到原位。</li><li>左手負責 <strong>Q W E R T</strong>；右手負責 <strong>Y U I O P</strong>。</li></ol>
+            <div class="finger-map"><div class="finger-item"><strong>Q</strong>左小指</div><div class="finger-item"><strong>W</strong>左無名指</div><div class="finger-item"><strong>E</strong>左中指</div><div class="finger-item"><strong>R / T</strong>左食指</div><div class="finger-item"><strong>Y / U</strong>右食指</div></div>
+            <div class="finger-map"><div class="finger-item"><strong>I</strong>右中指</div><div class="finger-item"><strong>O</strong>右無名指</div><div class="finger-item"><strong>P</strong>右小指</div></div>
+            <div class="keys"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div>
+            <p class="tip">小技巧：不要整隻手往上搬，只讓需要的手指伸上去，按完回到基準列。</p>
+            <button class="primary stage-practice" data-row="top" style="margin-top:12px">我看完了，先練上排 →</button>
+          </div>
+          <div class="row-lesson">
+            <h3>🍄 下排教學：Z X C V B N M</h3>
+            <ol class="step-list"><li>手指一樣先回到基準列：左手 A S D F、右手 J K L ;。</li><li>要打下排時，手指往下移一排，按完再回到原位。</li><li>左手負責 <strong>Z X C V B</strong>；右手負責 <strong>N M</strong>。</li></ol>
+            <div class="finger-map"><div class="finger-item"><strong>Z</strong>左小指</div><div class="finger-item"><strong>X</strong>左無名指</div><div class="finger-item"><strong>C</strong>左中指</div><div class="finger-item"><strong>V / B</strong>左食指</div><div class="finger-item"><strong>N / M</strong>右食指</div></div>
+            <div class="keys"><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span></div>
+            <p class="tip">小技巧：練習時先看字母和手指提示，不需要背起來才開始。</p>
+            <button class="primary stage-practice" data-row="bottom" style="margin-top:12px">我看完了，先練下排 →</button>
+          </div>
+          <div class="center"><button class="back-button" id="backToStageOne">← 回到第一站</button></div>
+        </div>
+        <div class="lesson-card hidden" id="stageTwoPractice">
+          <div class="cat-greeting" id="stageTwoGreeting">🐱「看清楚目標字母，再按下它！」</div>
+          <div class="practice-area"><p id="stageTwoInstruction">請在實體鍵盤按下這個字母：</p><div class="target-letter" id="stageTwoTarget">Q</div><p id="stageTwoRoundText">練習 1 / 10</p><div class="feedback" id="stageTwoFeedback" aria-live="polite">準備好了嗎？</div><div class="keyboard" id="stageTwoKeyboard"></div><div class="progress"><div class="progress-fill" id="stageTwoProgress"></div></div><p class="tip">先求按對，再慢慢練習速度。可以隨時回頭看鍵盤。</p><button class="back-button" id="exitStageTwoPractice">← 回到森林小徑</button></div>
+        </div>
+        <div class="lesson-card hidden center" id="stageTwoComplete">
+          <div style="font-size:4rem">🐱🌲✨</div><h2>太棒了！森林小徑更熟悉了！</h2><p id="stageTwoCompleteMessage">你完成了這一排字母練習，獲得小魚乾 × 1。</p><button class="primary" id="stageTwoAgain">再練習這一排</button><button class="back-button" id="stageTwoChooseRow" style="margin-left:8px">選擇另一排</button>
         </div>
       </section>
     </div>
@@ -136,50 +177,68 @@
     const handLesson = document.getElementById('handLesson');
     const practiceLesson = document.getElementById('practiceLesson');
     const completeLesson = document.getElementById('completeLesson');
+    const stageTwoCard = document.getElementById('stageTwoCard');
+    const stageTwoPractice = document.getElementById('stageTwoPractice');
+    const stageTwoComplete = document.getElementById('stageTwoComplete');
     const targetLetter = document.getElementById('targetLetter');
     const feedback = document.getElementById('feedback');
     const roundText = document.getElementById('roundText');
     const progressFill = document.getElementById('progressFill');
     const keyboard = document.getElementById('keyboard');
-    const practiceKeys = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';'];
+    const baseRowKeys = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';'];
+    const topRowKeys = 'QWERTYUIOP'.split('');
+    const bottomRowKeys = 'ZXCVBNM'.split('');
     let letters = [];
     let round = 0;
     let fish = 0;
+    let currentStageTwoKeys = topRowKeys;
+    let currentRowName = '上排';
+    let currentPractice = 'base';
 
+    function hideAllLessons() {
+      [handLesson, practiceLesson, completeLesson, stageTwoCard, stageTwoPractice, stageTwoComplete].forEach(card => card.classList.add('hidden'));
+    }
     function showLesson() {
       homeScreen.style.display = 'none';
       lessonScreen.classList.add('active');
+      hideAllLessons();
       handLesson.classList.remove('hidden');
-      practiceLesson.classList.add('hidden');
-      completeLesson.classList.add('hidden');
+    }
+    function shuffle(list) {
+      const result = [...list];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
     }
     function startPractice() {
+      currentPractice = 'base';
+      letters = shuffle(baseRowKeys);
       round = 0;
-      // 每次開始練習，都把 ASDFGHJKL; 這 10 個基準列按鍵隨機排列。
-      letters = [...practiceKeys];
-      for (let i = letters.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [letters[i], letters[j]] = [letters[j], letters[i]];
-      }
-      handLesson.classList.add('hidden');
-      completeLesson.classList.add('hidden');
+      hideAllLessons();
       practiceLesson.classList.remove('hidden');
-      drawKeyboard();
-      setTarget();
+      drawKeyboard(keyboard);
+      setBaseTarget();
     }
-    function drawKeyboard() {
-      keyboard.innerHTML = '';
+    function drawKeyboard(targetKeyboard) {
+      targetKeyboard.innerHTML = '';
       'QWERTYUIOPASDFGHJKL;ZXCVBNM'.split('').forEach(letter => {
         const key = document.createElement('span');
         key.className = 'key';
         key.textContent = letter;
         key.id = 'key-' + (letter === ';' ? 'semicolon' : letter);
-        keyboard.appendChild(key);
+        targetKeyboard.appendChild(key);
       });
     }
-    function setTarget() {
+    function highlightKey(target, targetKeyboard) {
+      targetKeyboard.querySelectorAll('.key').forEach(key => key.classList.remove('target'));
+      const active = [...targetKeyboard.querySelectorAll('.key')].find(key => key.textContent === target);
+      if (active) active.classList.add('target');
+    }
+    function setBaseTarget() {
       if (round >= letters.length) {
-        practiceLesson.classList.add('hidden');
+        hideAllLessons();
         completeLesson.classList.remove('hidden');
         fish += 1;
         document.getElementById('fishCount').textContent = fish;
@@ -191,36 +250,78 @@
       feedback.textContent = '請按下目標字母！';
       feedback.style.color = '#55734d';
       progressFill.style.width = `${(round / letters.length) * 100}%`;
-      document.querySelectorAll('.keyboard .key').forEach(key => key.classList.remove('target'));
-      const active = document.getElementById('key-' + (target === ';' ? 'semicolon' : target));
-      if (active) active.classList.add('target');
+      highlightKey(target, keyboard);
+    }
+    function showStageTwo() {
+      hideAllLessons();
+      stageTwoCard.classList.remove('hidden');
+    }
+    function startStageTwoPractice(row) {
+      currentPractice = 'stageTwo';
+      currentStageTwoKeys = row === 'top' ? topRowKeys : bottomRowKeys;
+      currentRowName = row === 'top' ? '上排' : '下排';
+      letters = shuffle(currentStageTwoKeys);
+      round = 0;
+      hideAllLessons();
+      stageTwoPractice.classList.remove('hidden');
+      document.getElementById('stageTwoGreeting').textContent = `小貓提醒你：${currentRowName}練習開始前，先回想手指要往哪個方向移動。打完一個字母，手指就回到基準列。`;
+      document.getElementById('stageTwoInstruction').textContent = row === 'top' ? '目標字母會出現在下方。請用對應手指往上移一排，按完回到 A S D F / J K L ;。' : '目標字母會出現在下方。請用對應手指往下移一排，按完回到 A S D F / J K L ;。';
+      drawKeyboard(document.getElementById('stageTwoKeyboard'));
+      setStageTwoTarget();
+    }
+    function setStageTwoTarget() {
+      if (round >= letters.length) {
+        hideAllLessons();
+        stageTwoComplete.classList.remove('hidden');
+        document.getElementById('stageTwoCompleteMessage').textContent = `你完成了鍵盤${currentRowName} ${letters.join('、')} 的練習，獲得小魚乾 × 1。`;
+        fish += 1;
+        document.getElementById('fishCount').textContent = fish;
+        return;
+      }
+      const target = letters[round];
+      document.getElementById('stageTwoTarget').textContent = target;
+      document.getElementById('stageTwoRoundText').textContent = `練習 ${round + 1} / ${letters.length}`;
+      document.getElementById('stageTwoFeedback').textContent = '找找看這個字母，再用正確手指按下去。';
+      document.getElementById('stageTwoFeedback').style.color = '#55734d';
+      document.getElementById('stageTwoProgress').style.width = `${(round / letters.length) * 100}%`;
+      highlightKey(target, document.getElementById('stageTwoKeyboard'));
     }
     document.getElementById('startButton').addEventListener('click', showLesson);
-    document.getElementById('backButton').addEventListener('click', () => {
-      lessonScreen.classList.remove('active');
-      homeScreen.style.display = 'flex';
-    });
+    document.getElementById('backButton').addEventListener('click', () => { lessonScreen.classList.remove('active'); homeScreen.style.display = 'flex'; });
     document.getElementById('practiceButton').addEventListener('click', startPractice);
     document.getElementById('againButton').addEventListener('click', startPractice);
-    document.getElementById('homeAgainButton').addEventListener('click', () => {
-      lessonScreen.classList.remove('active');
-      homeScreen.style.display = 'flex';
-    });
+    document.getElementById('homeAgainButton').addEventListener('click', () => { lessonScreen.classList.remove('active'); homeScreen.style.display = 'flex'; });
+    document.getElementById('nextStageButton').addEventListener('click', showStageTwo);
+    document.getElementById('backToStageOne').addEventListener('click', () => { hideAllLessons(); handLesson.classList.remove('hidden'); });
+    document.querySelectorAll('.stage-practice').forEach(button => button.addEventListener('click', () => startStageTwoPractice(button.dataset.row)));
+    document.getElementById('exitStageTwoPractice').addEventListener('click', showStageTwo);
+    document.getElementById('stageTwoAgain').addEventListener('click', () => startStageTwoPractice(currentRowName === '上排' ? 'top' : 'bottom'));
+    document.getElementById('stageTwoChooseRow').addEventListener('click', showStageTwo);
+
     document.addEventListener('keydown', event => {
-      if (practiceLesson.classList.contains('hidden') || lessonScreen.classList.contains('active') === false) return;
-      if (event.key.length !== 1) return;
+      if (!lessonScreen.classList.contains('active') || event.key.length !== 1) return;
       const pressed = event.key.toUpperCase();
-      const target = letters[round];
-      if (!target) return;
-      if (pressed === target) {
-        feedback.textContent = '答對了！🐾 小貓又向前走了一步！';
-        feedback.style.color = '#3e7c43';
-        round++;
-        progressFill.style.width = `${(round / letters.length) * 100}%`;
-        window.setTimeout(setTarget, 500);
-      } else {
-        feedback.textContent = '再試一次！找找看 ' + target + ' 在哪裡。';
-        feedback.style.color = '#b85b48';
+      if (currentPractice === 'base' && !practiceLesson.classList.contains('hidden')) {
+        const target = letters[round];
+        if (!target) return;
+        if (pressed === target) {
+          feedback.textContent = '答對了！🐾 小貓又向前走了一步！';
+          feedback.style.color = '#3e7c43';
+          round++;
+          progressFill.style.width = `${(round / letters.length) * 100}%`;
+          window.setTimeout(setBaseTarget, 350);
+        } else { feedback.textContent = '再試一次！找找看 ' + target + ' 在哪裡。'; feedback.style.color = '#b85b48'; }
+      } else if (currentPractice === 'stageTwo' && !stageTwoPractice.classList.contains('hidden')) {
+        const target = letters[round];
+        if (!target) return;
+        const feedbackTwo = document.getElementById('stageTwoFeedback');
+        if (pressed === target) {
+          feedbackTwo.textContent = '答對了！🐾 小貓繼續往森林深處前進！';
+          feedbackTwo.style.color = '#3e7c43';
+          round++;
+          document.getElementById('stageTwoProgress').style.width = `${(round / letters.length) * 100}%`;
+          window.setTimeout(setStageTwoTarget, 350);
+        } else { feedbackTwo.textContent = '還沒找到喔！目標是 ' + target + '。看看鍵盤位置，試著用對應手指慢慢按。'; feedbackTwo.style.color = '#b85b48'; }
       }
     });
   </script>
